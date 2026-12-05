@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyễn Phi Lợi - Quản Lý Đăng Ký Thành Viên CLB Thể Thao</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      background-color: #f9fafb;
+      color: #222;
+    }
+    h1, h2 {
+      color: #0b57d0;
+    }
+    form, .khung-danh-sach {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      margin-bottom: 24px;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    legend {
+      font-weight: bold;
+      color: #0b57d0;
+      padding: 0 6px;
+    }
+    .luoi-2-cot {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .dong-nhap {
+      margin-bottom: 12px;
+    }
+    label.tieu-de {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #bbb;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    .nhom-chon label {
+      margin-right: 16px;
+      cursor: pointer;
+    }
+    .nut-bam {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .nut-chinh {
+      background-color: #0b57d0;
+      color: white;
+    }
+    .nut-chinh:hover {
+      background-color: #0842a0;
+    }
+    .nut-phu {
+      background-color: #198754;
+      color: white;
+    }
+    .nut-phu:hover {
+      background-color: #146c43;
+    }
+    .nut-xoa {
+      background-color: #dc3545;
+      color: white;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .nut-xoa:hover {
+      background-color: #b02a37;
+    }
+    .thanh-cong-cu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #e8f0fe;
+    }
+    @media (max-width: 600px) {
+      .luoi-2-cot {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Đăng Ký Thành Viên Câu Lạc Bộ Thể Thao</h1>
+
+  <!-- PHẦN 1: BIỂU MẪU ĐĂNG KÝ -->
+  <form id="formDangKy">
+    <fieldset>
+      <legend>1. Thông tin cá nhân</legend>
+      <div class="luoi-2-cot">
+        <div class="dong-nhap">
+          <label class="tieu-de" for="hoTen">Họ và tên *</label>
+          <input type="text" id="hoTen" required placeholder="Ví dụ: Nguyễn Văn An">
+        </div>
+
+        <div class="dong-nhap">
+          <label class="tieu-de" for="ngaySinh">Ngày sinh *</label>
+          <input type="date" id="ngaySinh" required>
+        </div>
+
+        <div class="dong-nhap">
+          <label class="tieu-de" for="donVi">Lớp / Đơn vị *</label>
+          <input type="text" id="donVi" required placeholder="Ví dụ: 11A1">
+        </div>
+
+        <div class="dong-nhap">
+          <label class="tieu-de" for="soDienThoai">Số điện thoại *</label>
+          <input type="tel" id="soDienThoai" required placeholder="0912345678">
+        </div>
+      </div>
+
+      <div class="dong-nhap nhom-chon">
+        <label class="tieu-de">Giới tính:</label>
+        <label><input type="radio" name="gioiTinh" value="Nam" checked> Nam</label>
+        <label><input type="radio" name="gioiTinh" value="Nữ"> Nữ</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Thông tin tham gia CLB</legend>
+      <div class="luoi-2-cot">
+        <div class="dong-nhap">
+          <label class="tieu-de" for="monTheThao">Môn thể thao đăng ký</label>
+          <select id="monTheThao">
+            <option value="Cầu lông">Cầu lông</option>
+            <option value="Bóng đá">Bóng đá</option>
+            <option value="Bóng chuyền">Bóng chuyền</option>
+            <option value="Bóng bàn">Bóng bàn</option>
+            <option value="Điền kinh / Chạy bộ">Điền kinh / Chạy bộ</option>
+          </select>
+        </div>
+
+        <div class="dong-nhap">
+          <label class="tieu-de" for="trinhDo">Trình độ hiện tại</label>
+          <select id="trinhDo">
+            <option value="Mới bắt đầu">Mới bắt đầu</option>
+            <option value="Cơ bản">Cơ bản</option>
+            <option value="Khá / Nâng cao">Khá / Nâng cao</option>
+            <option value="Đội tuyển">Đội tuyển</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="dong-nhap nhom-chon">
+        <label class="tieu-de">Khung giờ tập mong muốn:</label>
+        <label><input type="checkbox" name="khungGio" value="Sáng (T2-T4-T6)"> Sáng (T2-T4-T6)</label>
+        <label><input type="checkbox" name="khungGio" value="Chiều (T3-T5-T7)" checked> Chiều (T3-T5-T7)</label>
+        <label><input type="checkbox" name="khungGio" value="Cuối tuần (T7-CN)"> Cuối tuần (T7-CN)</label>
+      </div>
+    </fieldset>
+
+    <button type="submit" class="nut-bam nut-chinh">+ Thêm thành viên</button>
+    <button type="reset" class="nut-bam">Nhập lại</button>
+  </form>
+
+  <!-- PHẦN 2: BẢNG DANH SÁCH THÀNH VIÊN -->
+  <div class="khung-danh-sach">
+    <div class="thanh-cong-cu">
+      <h2 style="margin: 0;">Danh Sách Thành Viên (<span id="tongSo">0</span>)</h2>
+      <button type="button" id="nutXuatCSV" class="nut-bam nut-phu">Xuất file Excel (CSV)</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>STT</th>
+          <th>Họ và tên</th>
+          <th>Ngày sinh</th>
+          <th>Giới tính</th>
+          <th>Lớp / Đơn vị</th>
+          <th>SĐT</th>
+          <th>Môn thể thao</th>
+          <th>Trình độ</th>
+          <th>Khung giờ tập</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="danhSachThanhVien"></tbody>
+    </table>
+  </div>
+
+  <!-- PHẦN 3: XỬ LÝ DỮ LIỆU -->
+  <script>
+    const KHOA_LUU_TRU = "ds_thanh_vien_clb_the_thao";
+    const form = document.getElementById("formDangKy");
+    const bangDanhSach = document.getElementById("danhSachThanhVien");
+    const tongSoEl = document.getElementById("tongSo");
+
+    let danhSach = JSON.parse(localStorage.getItem(KHOA_LUU_TRU)) || [];
+
+    function dinhDangNgay(ngayISO) {
+      if (!ngayISO) return "";
+      const [nam, thang, ngay] = ngayISO.split("-");
+      return `${ngay}/${thang}/${nam}`;
+    }
+
+    function hienThiDanhSach() {
+      bangDanhSach.innerHTML = "";
+      tongSoEl.textContent = danhSach.length;
+
+      danhSach.forEach((tv, viTri) => {
+        const dong = document.createElement("tr");
+        dong.innerHTML = `
+          <td>${viTri + 1}</td>
+          <td>${tv.hoTen}</td>
+          <td>${dinhDangNgay(tv.ngaySinh)}</td>
+          <td>${tv.gioiTinh}</td>
+          <td>${tv.donVi}</td>
+          <td>${tv.soDienThoai}</td>
+          <td>${tv.monTheThao}</td>
+          <td>${tv.trinhDo}</td>
+          <td>${tv.khungGio}</td>
+          <td><button class="nut-xoa" onclick="xoaThanhVien(${viTri})">Xóa</button></td>
+        `;
+        bangDanhSach.appendChild(dong);
+      });
+    }
+
+    function luuDuLieu() {
+      localStorage.setItem(KHOA_LUU_TRU, JSON.stringify(danhSach));
+      hienThiDanhSach();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const gioiTinh = document.querySelector('input[name="gioiTinh"]:checked').value;
+      const khungGioChon = Array.from(document.querySelectorAll('input[name="khungGio"]:checked'))
+        .map(cb => cb.value);
+
+      if (khungGioChon.length === 0) {
+        alert("Vui lòng chọn ít nhất một khung giờ tập!");
+        return;
+      }
+
+      const thanhVienMoi = {
+        hoTen: document.getElementById("hoTen").value.trim(),
+        ngaySinh: document.getElementById("ngaySinh").value,
+        gioiTinh: gioiTinh,
+        donVi: document.getElementById("donVi").value.trim(),
+        soDienThoai: document.getElementById("soDienThoai").value.trim(),
+        monTheThao: document.getElementById("monTheThao").value,
+        trinhDo: document.getElementById("trinhDo").value,
+        khungGio: khungGioChon.join(", ")
+      };
+
+      danhSach.push(thanhVienMoi);
+      luuDuLieu();
+      form.reset();
+    });
+
+    function xoaThanhVien(viTri) {
+      if (confirm(`Xóa thành viên "${danhSach[viTri].hoTen}" khỏi danh sách?`)) {
+        danhSach.splice(viTri, 1);
+        luuDuLieu();
+      }
+    }
+
+    document.getElementById("nutXuatCSV").addEventListener("click", function () {
+      if (danhSach.length === 0) {
+        alert("Danh sách đang trống!");
+        return;
+      }
+
+      const tieuDe = ["STT", "Họ và tên", "Ngày sinh", "Giới tính", "Lớp / Đơn vị", "Số điện thoại", "Môn thể thao", "Trình độ", "Khung giờ tập"];
+      const cacDong = danhSach.map((tv, i) => [
+        i + 1,
+        `"${tv.hoTen}"`,
+        `"${dinhDangNgay(tv.ngaySinh)}"`,
+        `"${tv.gioiTinh}"`,
+        `"${tv.donVi}"`,
+        `"${tv.soDienThoai}"`,
+        `"${tv.monTheThao}"`,
+        `"${tv.trinhDo}"`,
+        `"${tv.khungGio}"`
+      ].join(","));
+
+      // Thêm BOM \uFEFF để Excel mở tiếng Việt không bị lỗi font
+      const noiDungCSV = "\uFEFF" + [tieuDe.join(","), ...cacDong].join("\n");
+      const blob = new Blob([noiDungCSV], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "danh_sach_thanh_vien_clb.csv";
+      link.click();
+    });
+
+    hienThiDanhSach();
+  </script>
+
+</body>
+</html>
